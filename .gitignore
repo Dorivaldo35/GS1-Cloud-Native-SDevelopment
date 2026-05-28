@@ -1,0 +1,14 @@
+# Segredos - NUNCA versionar
+.env
+*.pem
+*.key
+
+# Dependências
+node_modules/
+npm-debug.log*
+
+# Artefatos redundantes
+evidencias.zip
+
+# SO
+.DS_Store

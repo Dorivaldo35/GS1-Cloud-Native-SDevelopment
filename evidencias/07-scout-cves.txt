@@ -1,0 +1,91 @@
+===== Docker Scout - Quickview da imagem da app =====
+    i New version 1.21.0 available (installed version is 1.18.3) at https://github.com/docker/scout-cli
+    ...Storing image for indexing
+    ✓ Image stored for indexing
+    ...Indexing
+    ✓ Indexed 300 packages
+    ✓ Provenance obtained from attestation
+
+    i Base image was auto-detected. To get more accurate results, build images with max-mode provenance attestations.
+      Review https://docs.docker.com/build/attestations/slsa-provenance/ for more information.
+
+  Target             │  local://lunar-mission-control-app:1.0.0  │    0C     6H     6M     5L   
+    digest           │  935238383400                             │                              
+  Base image         │  node:22-alpine                           │    0C     1H     4M     0L   
+  Updated base image │  node:24-alpine                           │    0C     0H     3M     0L   
+                     │                                           │           -1     -1          
+
+What's next:
+    View vulnerabilities → docker scout cves local://lunar-mission-control-app:1.0.0
+    View base image update recommendations → docker scout recommendations local://lunar-mission-control-app:1.0.0
+    Include policy results in your quickview by supplying an organization → docker scout quickview local://lunar-mission-control-app:1.0.0 --org <organization>
+
+
+===== CVEs HIGH/CRITICAL (detalhe) — imagem com base node:22-alpine =====
+    i New version 1.21.0 available (installed version is 1.18.3) at https://github.com/docker/scout-cli
+    ...Storing image for indexing
+    ✓ Image stored for indexing
+    ...Indexing
+    ✓ Indexed 300 packages
+    ✓ Provenance obtained from attestation
+    ✗ Detected 4 vulnerable packages with a total of 6 vulnerabilities
+
+
+## Overview
+
+                    │                       Analyzed Image                         
+────────────────────┼──────────────────────────────────────────────────────────────
+  Target            │  local://lunar-mission-control-app:1.0.0                     
+    digest          │  935238383400                                                
+    platform        │ linux/arm64                                                  
+    provenance      │ https://github.com/Dorivaldo35/CP2-Cloud-Native-Compose.git  
+                    │  https://github.com/Dorivaldo35/CP2-Cloud-Native-Compose/blob/1b9a80c1fb8479da87d342a98e7d0c817901a3c5                    
+    vulnerabilities │    0C     6H     0M     0L                                   
+    size            │ 60 MB                                                        
+    packages        │ 300                                                          
+
+
+## Packages and Vulnerabilities
+
+   0C     3H     0M     0L  path-to-regexp 0.1.7
+pkg:npm/path-to-regexp@0.1.7
+
+    ✗ HIGH CVE-2024-52798 [Inefficient Regular Expression Complexity]
+      https://scout.docker.com/v/CVE-2024-52798?s=github&n=path-to-regexp&t=npm&vr=%3C0.1.12
+      Affected range : <0.1.12                                                              
+      Fixed version  : 0.1.12                                                               
+      CVSS Score     : 7.7                                                                  
+      CVSS Vector    : CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:P  
+    
+    ✗ HIGH CVE-2024-45296 [Inefficient Regular Expression Complexity]
+      https://scout.docker.com/v/CVE-2024-45296?s=github&n=path-to-regexp&t=npm&vr=%3C0.1.10
+      Affected range : <0.1.10                                                              
+      Fixed version  : 0.1.10                                                               
+      CVSS Score     : 7.7                                                                  
+      CVSS Vector    : CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:P  
+    
+    ✗ HIGH CVE-2026-4867 [Inefficient Regular Expression Complexity]
+      https://scout.docker.com/v/CVE-2026-4867?s=github&n=path-to-regexp&t=npm&vr=%3C0.1.13
+      Affected range : <0.1.13                                       
+      Fixed version  : 0.1.13                                        
+      CVSS Score     : 7.5                                           
+      CVSS Vector    : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H  
+    
+
+   0C     1H     0M     0L  picomatch 4.0.3
+pkg:npm/picomatch@4.0.3
+
+    ✗ HIGH CVE-2026-33671 [Inefficient Regular Expression Complexity]
+      https://scout.docker.com/v/CVE-2026-33671?s=github&n=picomatch&t=npm&vr=%3E%3D4.0.0%2C%3C4.0.4
+      Affected range : >=4.0.0                                       
+                     : <4.0.4                                        
+      Fixed version  : 4.0.4                                         
+      CVSS Score     : 7.5                                           
+      CVSS Vector    : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H  
+
+===== DEPOIS: Quickview com base node:24-alpine (recomendação aplicada) =====
+    i Base image was auto-detected. To get more accurate results, build images with max-mode provenance attestations.
+  Target     │  local://lunar-mission-control-app:1.0.0  │    0C     5H     5M     5L   
+    digest   │  0d4ee715e8d2                             │                              
+  Base image │  node:24-alpine                           │    0C     0H     3M     0L   
+    View vulnerabilities → docker scout cves local://lunar-mission-control-app:1.0.0

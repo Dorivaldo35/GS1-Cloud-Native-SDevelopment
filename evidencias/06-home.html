@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Artemis FIAP Lunar Base | Lunar Mission Control</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="starfield"></div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">LM</span>
+      <div>
+        <strong>Lunar Mission Control</strong>
+        <small>Global Solution • Docker Lab</small>
+      </div>
+    </div>
+    <nav>
+      <a href="/health" target="_blank">Healthcheck</a>
+      <a href="/api/status" target="_blank">API</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">A próxima corrida tecnológica já começou</p>
+        <h1>Artemis FIAP Lunar Base</h1>
+        <p class="lead">Painel de telemetria para monitorar energia, oxigênio, temperatura, comunicação, água e robôs de uma base lunar simulada.</p>
+        <div class="hero-actions">
+          <button id="simulateBtn" type="button">Simular nova telemetria</button>
+          <span id="cacheStatus" class="pill">Aguardando dados...</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="/media/lunar-base.svg" alt="Base lunar futurista" />
+        <div class="signal-card">
+          <span class="pulse"></span>
+          <div>
+            <strong>Terra ↔ Lua</strong>
+            <small>Link operacional</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-title">
+      <div>
+        <p class="eyebrow">Telemetria crítica</p>
+        <h2>Status da Base Lunar</h2>
+      </div>
+      <span id="lastUpdate">Sincronizando...</span>
+    </section>
+
+    <section id="metricsGrid" class="metrics-grid"></section>
+
+    <section class="content-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Automação e robótica</p>
+            <h2>Robôs operacionais</h2>
+          </div>
+        </div>
+        <div id="robotsList" class="robots-list"></div>
+      </div>
+
+      <div class="panel events-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Comunicação e dados</p>
+            <h2>Eventos da missão</h2>
+          </div>
+        </div>
+        <div id="eventsList" class="events-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>FIAP • Global Solution • Space Connect</span>
+    <span>Ambiente: production</span>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

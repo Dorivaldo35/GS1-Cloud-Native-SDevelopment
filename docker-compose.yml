@@ -1,0 +1,166 @@
+name: lunar-mission-control
+
+# Bloco de logging reaproveitado por todos os serviços (rotação de logs).
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  # Serviço one-shot: semeia o volume de mídia e termina (não fica de pé).
+  init-media:
+    image: busybox:1.36
+    container_name: lunar-init-media
+    restart: "no"
+    networks:
+      - backend
+    volumes:
+      - lunar_media_data:/media
+      - ./media:/seed-media:ro
+    command: sh -c "mkdir -p /media && cp -r /seed-media/. /media/ && chmod -R 755 /media && ls -lah /media"
+    logging: *default-logging
+
+  mysql:
+    image: mysql:8.4
+    container_name: lunar-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    # Sem "ports:" -> o banco NÃO é exposto ao host; só acessível na rede backend.
+    networks:
+      - backend
+    volumes:
+      - lunar_mysql_data:/var/lib/mysql        # persistência real dos dados
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.75"
+          memory: 768M
+        reservations:
+          memory: 384M
+    logging: *default-logging
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: lunar-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1"]
+    # Sem "ports:" -> cache NÃO exposto ao host; só acessível na rede backend.
+    networks:
+      - backend
+    volumes:
+      - lunar_redis_data:/data                 # persistência AOF do cache
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+    logging: *default-logging
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${IMAGE_NAME:-lunar-mission-control-app}:${IMAGE_TAG:-1.0.0}
+    container_name: lunar-app
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      APP_PORT: ${APP_PORT:-3000}
+      MISSION_NAME: ${MISSION_NAME}
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      DB_NAME: ${MYSQL_DATABASE}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    # Sem "ports:" -> a app só é acessível via Nginx (reverse proxy).
+    networks:
+      - backend
+      - frontend
+    volumes:
+      - lunar_media_data:/app/public/media
+    read_only: true            # rootfs imutável (hardening)
+    tmpfs:
+      - /tmp
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      init-media:
+        condition: service_completed_successfully
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+        reservations:
+          memory: 128M
+    logging: *default-logging
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: lunar-nginx
+    restart: unless-stopped
+    ports:
+      - "${PUBLIC_HTTP_PORT:-80}:80"           # ÚNICA porta exposta ao mundo externo
+    networks:
+      - frontend
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - lunar_media_data:/usr/share/nginx/html/media:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/nginx-health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    depends_on:
+      app:
+        condition: service_healthy
+      init-media:
+        condition: service_completed_successfully
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 64M
+    logging: *default-logging
+
+networks:
+  frontend:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true     # rede isolada: mysql/redis não têm rota de saída p/ internet
+
+volumes:
+  lunar_media_data:
+  lunar_mysql_data:
+  lunar_redis_data:

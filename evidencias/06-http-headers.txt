@@ -1,0 +1,23 @@
+# Evidência: cabeçalhos HTTP via Nginx   (2026-05-28 20:41:46)
+
+HTTP/1.1 200 OK
+Server: nginx
+Date: Thu, 28 May 2026 23:41:47 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2668
+Connection: keep-alive
+Vary: Accept-Encoding
+ETag: W/"a6c-bQlzIrxq3zsea+H7yz4JHe5Yxjw"
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer-when-downgrade
+X-XSS-Protection: 1; mode=block
+
+--- gzip no CSS ---
+HTTP/1.1 200 OK
+Content-Type: text/css; charset=UTF-8
+X-Content-Type-Options: nosniff
+Content-Encoding: gzip
+
+X-Powered-By presente? (vazio = ocultado):
+(nenhum - OK)

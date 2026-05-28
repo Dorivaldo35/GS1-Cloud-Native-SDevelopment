@@ -1,0 +1,16 @@
+# Evidência: curl http://localhost/health   (2026-05-28 20:41:27)
+
+{
+  "status": "healthy",
+  "mission": "Artemis FIAP Lunar Base",
+  "environment": "production",
+  "checks": {
+    "app": "ok",
+    "mysql": "ok",
+    "redis": "ok"
+  },
+  "timestamp": "2026-05-28T23:41:28.802Z"
+}
+
+HTTP status code:
+200

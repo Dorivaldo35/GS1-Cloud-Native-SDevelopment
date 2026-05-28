@@ -1,0 +1,13 @@
+# Evidência: curl http://localhost/api/status   (2026-05-28 20:41:27)
+
+{
+  "mission": "Artemis FIAP Lunar Base",
+  "environment": "production",
+  "cache": "MISS",
+  "metrics": 6,
+  "robots": 3,
+  "events": 5
+}
+
+2a chamada (cache deve virar HIT):
+"HIT"

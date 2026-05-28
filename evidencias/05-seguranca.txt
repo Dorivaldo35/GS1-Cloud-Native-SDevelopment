@@ -1,0 +1,18 @@
+# Evidência: hardening / segurança   (2026-05-28 20:41:46)
+
+--- App roda como usuário NÃO-root ---
+uid=1000(node) gid=1000(node) groups=1000(node)
+
+--- Portas publicadas no host (só nginx:80) ---
+SERVICE   PORTS
+app       3000/tcp
+mysql     
+nginx     0.0.0.0:80->80/tcp, [::]:80->80/tcp
+redis     
+
+--- Tamanho da imagem da app (multi-stage + alpine) ---
+lunar-mission-control-app:1.0.0  242MB
+
+--- Redes (backend é internal) ---
+backend internal=true
+frontend internal=false

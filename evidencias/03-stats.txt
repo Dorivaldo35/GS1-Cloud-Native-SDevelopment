@@ -1,0 +1,7 @@
+# Evidência: docker stats (snapshot)   (2026-05-28 20:41:27)
+
+NAME          CPU %     MEM USAGE / LIMIT   MEM %     NET I/O
+lunar-app     0.02%     42.12MiB / 256MiB   16.46%    301kB / 467kB
+lunar-nginx   0.00%     7.543MiB / 64MiB    11.79%    291kB / 196kB
+lunar-mysql   0.96%     469.9MiB / 768MiB   61.19%    75kB / 149kB
+lunar-redis   0.62%     10.74MiB / 128MiB   8.39%     184kB / 101kB
